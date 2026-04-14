@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noticias de fútbol</title>
+
+    <style>
+      #contenidoNoticias {
+        border: red solid 2px;
+        padding: 10px;
+      }
+
+      img {
+        width: 200px;
+        height: auto;
+        margin-top: 5px;
+      }
+
+      li {
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Noticias Champions League</h1>
+    <div id="contenidoNoticias"></div>
+
+    <script>
+      const arayNoticias = [
+        {
+          titulo: "Remontada épica del Barça en el último minuto",
+          texto:
+            "El Barça logró una victoria increíble tras remontar un 6-1 en contra en los últimos minutos del partido, desatando la euforia de los aficionados en el Camp Nou.",
+          imagen:
+            "https://cloudfront-eu-central-1.images.arcpublishing.com/prisaradio/OM34BEFLRVIRLKT4ZQFB2POK7U.jpg",
+        },
+        {
+          titulo: "Nuevo fichaje estrella para el Barça",
+          texto:
+            "El Barça ha cerrado la incorporación del joven talento internacional Marcus Rashford que promete reforzar el ataque del campo de cara a la próxima temporada.",
+          imagen:
+            "https://ca-times.brightspotcdn.com/dims4/default/fc8e0c6/2147483647/strip/false/crop/7586x5060+0+0/resize/1486x991!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2Fcd%2F7d%2Fb82a1547051a24d8e9f39a768607%2Fbe4183ecb25f48a88858fd2caf14a32b",
+        },
+        {
+          titulo: "Lesión preocupante en la plantilla azulgrana",
+          texto:
+            "El jugador Robert Lewandowski clave de ha sufrido una lesión muscular durante el entrenamiento y será baja durante varias semanas, según el parte médico del club.",
+          imagen:
+            "https://phantom.estaticos-marca.com/0ed0c157f506c4375c2645d229cd24de/crop/0x0/2044x1363/resize/828/f/jpg/assets/multimedia/imagenes/2023/10/04/16964482409253.jpg",
+        },
+      ];
+
+      let listaNoticias = "<ul>";
+
+      for (let i = 0; i < arayNoticias.length; i++) {
+        listaNoticias += `
+          <li>
+            <h1>${arayNoticias[i].titulo}</h1>
+            <p>${arayNoticias[i].texto}</p>
+            <img src="${arayNoticias[i].imagen}" alt="${arayNoticias[i].titulo}">
+          </li>
+        `;
+      }
+
+      listaNoticias += "</ul>";
+
+      document.querySelector("#contenidoNoticias").innerHTML = listaNoticias;
+    </script>
+  </body>
+</html>
